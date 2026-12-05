@@ -18,6 +18,11 @@ public class BankAccount {
 	/** Account actions */
 	public void deposit(BigDecimal amount) {
 		requirePositive(amount);
+		balance = balance.add(amount);
+	}
+	
+	public void withdraw(BigDecimal amount) {
+		requirePositive(amount);
 		if (amount.compareTo(balance) > 0) {
 			throw new IllegalArgumentException("Insufficient funds for withdrawal amount.");
 		}
