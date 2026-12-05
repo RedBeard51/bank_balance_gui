@@ -22,16 +22,15 @@ import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
+/** Window for viewing a bank account balance and making deposits and withdrawals. */
 public class BankBalanceGUI {
 
-	/** Fields */
 	private final JFrame frame;
 	private final JLabel promptLabel;
 	private final JTextField amountField;
 	private final JLabel statusLabel;
 	private final BankAccount account;
 
-	/** Constants */
 	private static final Color STEEL_AZURE = new Color(9, 77, 146);
 	private static final Color MINT_LEAF = new Color(104, 182, 132);
 	private static final Color COFFEE_BEAN = new Color(28, 16, 24);
@@ -49,6 +48,7 @@ public class BankBalanceGUI {
 		}
 	}
 
+	/** Builds and shows the window for the given account. */
 	public BankBalanceGUI(BankAccount account) {
 		this.account = account;
 		frame = new JFrame("Bank Balance & Options");
@@ -94,6 +94,7 @@ public class BankBalanceGUI {
 		statusLabel.setFont(new Font("Arial", Font.BOLD, 14));
 		statusLabel.setForeground(Color.WHITE);
 		c.gridy = 3;
+		// Give the last row the extra height so content stays at the top when the window grows.
 		c.weighty = 1.0;
 		c.anchor = GridBagConstraints.NORTH;
 		panel.add(statusLabel, c);
@@ -119,6 +120,10 @@ public class BankBalanceGUI {
 		});
 	}
 
+	/**
+	 * Sets UIManager defaults so every JOptionPane matches the main window's colors.
+	 * Must run before the first dialog is shown.
+	 */
 	private static void applyDialogTheme() {
 		UIManager.put("OptionPane.background", COFFEE_BEAN);
 		UIManager.put("Panel.background", COFFEE_BEAN);
@@ -132,6 +137,7 @@ public class BankBalanceGUI {
 		UIManager.put("TextField.font", new Font("Serif", Font.BOLD, 16));
 	}
 
+	/** Prompts until the user enters a valid starting balance. Returns null if the user cancels. */
 	private static BankAccount askStartingBalance() {
 		while (true) {
 			String input = JOptionPane.showInputDialog(null, "Enter your starting bank account balance: ", "Bank Balance", JOptionPane.QUESTION_MESSAGE);
@@ -146,6 +152,7 @@ public class BankBalanceGUI {
 		}
 	}
 
+	/** Accepts an optional dollar sign and commas, such as $1,250.00. */
 	private static BigDecimal parseAmount(String text) {
 		String cleanedAmount = text.trim().replace("$", "").replace(",", "");
 		try {
@@ -176,13 +183,14 @@ public class BankBalanceGUI {
 	}
 
 	private void showError(String message) {
-		JOptionPane.showMessageDialog(frame, message, "Error", JOptionPane.ERROR_MESSAGE);
+		JOptionPane.showMessageDialog(frame, message, "Invalid Amount", JOptionPane.ERROR_MESSAGE);
 	}
 
 	private void showBalance() {
 		statusLabel.setText(balanceText());
 	}
 
+	/** JLabel ignores \n, so HTML is used to put the balance on its own line. */
 	private String statusText(String message) {
 		return "<html>" + message + "<br>" + balanceText() + "</html>";
 	}
