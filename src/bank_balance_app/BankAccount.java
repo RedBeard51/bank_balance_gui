@@ -1,63 +1,44 @@
 package bank_balance_app;
 
+import java.math.BigDecimal;
+
 public class BankAccount {
 
-	private String firstName;
-	private String lastName;
-	private int accountID;
-	private double balance;
+	private BigDecimal balance;
 
-	public BankAccount() {
-		balance = 0;
-	}
-
-	public void deposit(double deposit) {
-		if (deposit <= 0) {
-			throw new IllegalArgumentException("Deposit amount must be positive");
+	/** Constructor */
+	public BankAccount(BigDecimal startingBalance) {
+		requireValidCents(startingBalance);
+		if (startingBalance.signum() < 0) {
+			throw new IllegalArgumentException("Starting balance cannot be negative.");
 		}
-		balance += deposit;
+		this.balance = startingBalance;
 	}
 
-	public void withdrawal(double withdrawal) {
-		if (withdrawal <= 0) {
-			throw new IllegalArgumentException("Withdrawal amount must be positive");
+	/** Account actions */
+	public void deposit(BigDecimal amount) {
+		requirePositive(amount);
+		if (amount.compareTo(balance) > 0) {
+			throw new IllegalArgumentException("Insufficient funds for withdrawal amount.");
 		}
-		balance -= withdrawal;
+		balance = balance.subtract(amount);
 	}
 
-	public double getBalance() {
+	public BigDecimal getBalance() {
 		return balance;
 	}
 
-	public void accountSummary() {
-		System.out.println("First Name: " + firstName);
-		System.out.println("Last Name: " + lastName);
-		System.out.println("Account ID: " + accountID);
-		System.out.printf("Account Balance: %.2f%n", balance);
+	/** Helper Methods */
+	private static void requirePositive(BigDecimal amount) {
+		requireValidCents(amount);
+		if (amount.signum() <= 0) {
+			throw new IllegalArgumentException("Amount must be greater than zero.");
+		}
 	}
 
-	public String getFirstName() {
-		return firstName;
+	private static void requireValidCents(BigDecimal amount) {
+		if (amount.stripTrailingZeros().scale() > 2) {
+			throw new IllegalArgumentException("Amount can't have more than two decimal places.");
+		}
 	}
-
-	public void setFirstName(String firstName) {
-		this.firstName = firstName;
-	}
-
-	public String getLastName() {
-		return lastName;
-	}
-
-	public void setLastName(String lastName) {
-		this.lastName = lastName;
-	}
-
-	public int getAccountID() {
-		return accountID;
-	}
-
-	public void setAccountID(int accountID) {
-		this.accountID = accountID;
-	}
-
 }
