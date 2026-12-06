@@ -31,13 +31,13 @@ public class BankBalanceGUI {
 	private final JLabel statusLabel;
 	private final BankAccount account;
 
-	private static final Color STEEL_AZURE = new Color(9, 77, 146);
+	private static final Color COBALT_BLUE = new Color(30, 105, 190);
 	private static final Color MINT_LEAF = new Color(104, 182, 132);
 	private static final Color COFFEE_BEAN = new Color(28, 16, 24);
 	private static final NumberFormat CURRENCY = NumberFormat.getCurrencyInstance(Locale.US);
 
 	private enum ButtonStyle {
-		PRIMARY(STEEL_AZURE, Color.WHITE), SECONDARY(MINT_LEAF, COFFEE_BEAN);
+		PRIMARY(COBALT_BLUE, Color.WHITE), SECONDARY(MINT_LEAF, COFFEE_BEAN);
 
 		final Color background;
 		final Color foreground;
@@ -129,11 +129,11 @@ public class BankBalanceGUI {
 		UIManager.put("Panel.background", COFFEE_BEAN);
 		UIManager.put("OptionPane.messageForeground", MINT_LEAF);
 		UIManager.put("OptionPane.messageFont", new Font("Serif", Font.BOLD, 16));
-		UIManager.put("Button.background", STEEL_AZURE);
+		UIManager.put("Button.background", COBALT_BLUE);
 		UIManager.put("Button.foreground", Color.WHITE);
 		UIManager.put("Button.font", new Font("Arial", Font.BOLD, 14));
 		UIManager.put("Button.border", BorderFactory.createEmptyBorder(6, 16, 6, 16));
-		UIManager.put("Button.focus", STEEL_AZURE);
+		UIManager.put("Button.focus", COBALT_BLUE);
 		UIManager.put("TextField.font", new Font("Serif", Font.BOLD, 16));
 	}
 
